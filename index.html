@@ -1663,13 +1663,13 @@
       to   { opacity: 1; }
     }
     #popup-box {
-      background: var(--cream);
-      border-radius: 6px;
-      max-width: 660px;
+      background: var(--dark);
+      border-radius: 16px;
+      max-width: 648px;
       width: 100%;
       padding: 0;
       position: relative;
-      box-shadow: 0 20px 60px rgba(25, 18, 14, 0.35);
+      box-shadow: 0 24px 80px rgba(25, 18, 14, 0.55), 0 0 0 1px rgba(200,169,126,0.18);
       animation: popSlideUp 0.35s ease;
       overflow: hidden;
     }
@@ -1677,50 +1677,131 @@
       from { opacity: 0; transform: translateY(18px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+    #popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.2rem 0.9rem 1.5rem;
+    }
+    #popup-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    #popup-header-bar {
+      width: 3px;
+      height: 28px;
+      background: var(--tan);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    #popup-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    #popup-header-name {
+      font-family: 'Abril Fatface', serif;
+      font-size: 1rem;
+      color: var(--tan);
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+    #popup-header-sub {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     #popup-close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
       width: 32px;
       height: 32px;
       border: none;
-      background: none;
+      background: rgba(255,255,255,0.08);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--text-dim);
-      border-radius: 4px;
-      transition: color 0.2s, background 0.2s;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
     }
     #popup-close:hover {
-      color: var(--text-dark);
-      background: var(--tan-light);
+      background: rgba(255,255,255,0.15);
+      color: var(--text-lt);
+    }
+    #popup-img-wrap {
+      margin: 0 1px;
+      border-radius: 10px;
+      overflow: hidden;
+      line-height: 0;
     }
     #popup-img {
       display: block;
       width: 100%;
       height: auto;
     }
+    #popup-footer {
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    #popup-footer span {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    #popup-footer-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--tan);
+      opacity: 0.5;
+    }
   </style>
 
   <!-- POPUP — pro vypnutí nastav POPUP_ACTIVE = false -->
   <div id="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title">
     <div id="popup-box">
-      <button id="popup-close" aria-label="Zavřít">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
 
-      <picture>
-        <source srcset="popupslavnosti.webp" type="image/webp" />
-        <img id="popup-img" src="popupslavnosti.png" alt="Slovácké slavnosti vína – sobota 12. září 2026 zavřeno" />
-      </picture>
+      <div id="popup-header">
+        <div id="popup-header-left">
+          <div id="popup-header-bar"></div>
+          <div id="popup-header-text">
+            <span id="popup-header-name">Kadeřnictví Adam</span>
+            <span id="popup-header-sub">Uherské Hradiště</span>
+          </div>
+        </div>
+        <button id="popup-close" aria-label="Zavřít">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="popup-img-wrap">
+        <picture>
+          <source srcset="popupvanoce.webp" type="image/webp" />
+          <img id="popup-img" src="popupvanoce.png" alt="Vánoční otevírací doba Kadeřnictví Adam" />
+        </picture>
+      </div>
+
+      <div id="popup-footer">
+        <span>Veselé Vánoce</span>
+        <div id="popup-footer-dot"></div>
+        <span>Šťastný nový rok</span>
+      </div>
+
     </div>
   </div>
 
   <script>
     (function () {
-      const POPUP_EXPIRES = new Date('2026-09-12T23:59:59');
+      const POPUP_EXPIRES = new Date('2027-01-02T23:59:59');
       const POPUP_ACTIVE = new Date() <= POPUP_EXPIRES;
 
       const overlay = document.getElementById('popup-overlay');
